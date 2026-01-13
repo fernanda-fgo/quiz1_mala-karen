@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Descubra seu Estilo de Viagem | Karen Arnone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdf6f0 0%, #fce4ec 50%, #f3e5f5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #8e6b5a;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            color: #b8998c;
+            letter-spacing: 1px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(142, 107, 90, 0.15);
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .envelope {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #5d4e46;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .welcome-text {
+            color: #8b7b74;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .welcome-text em {
+            color: #c9a690;
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c9a690 0%, #b8998c 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(201, 166, 144, 0.4);
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+            box-shadow: 0 5px 20px rgba(201, 166, 144, 0.5);
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(201, 166, 144, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c9a690, #d4b8a8);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #b8998c;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 24px;
+            padding: 35px 25px;
+            box-shadow: 0 20px 60px rgba(142, 107, 90, 0.15);
+        }
+
+        .story-text {
+            background: linear-gradient(135deg, #fdf6f0, #fce8e4);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border-left: 4px solid #c9a690;
+        }
+
+        .story-text p {
+            color: #6d5d55;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .question-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #5d4e46;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: #fdf9f7;
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+            border-color: #c9a690;
+        }
+
+        .option-emoji {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            color: #5d4e46;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            gap: 15px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #b8998c;
+            border: 2px solid #d4c4bc;
+            padding: 14px 25px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        .btn-secondary:active {
+            border-color: #c9a690;
+            color: #8e6b5a;
+        }
+
+        .btn-next {
+            flex: 1;
+            background: linear-gradient(135deg, #c9a690 0%, #b8998c 100%);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+            pointer-events: none;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        .btn-next.enabled {
+            opacity: 1;
+            pointer-events: auto;
+            box-shadow: 0 10px 30px rgba(201, 166, 144, 0.4);
+        }
+
+        .btn-next.enabled:active {
+            transform: scale(0.98);
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 25px;
+            box-shadow: 0 20px 60px rgba(142, 107, 90, 0.15);
+            text-align: center;
+        }
+
+        .result-badge {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #c9a690, #d4b8a8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 3rem;
+            box-shadow: 0 15px 40px rgba(201, 166, 144, 0.3);
+        }
+
+        .result-type {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #5d4e46;
+            margin-bottom: 10px;
+        }
+
+        .result-subtitle {
+            color: #c9a690;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .result-description {
+            color: #8b7b74;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .result-tips {
+            background: linear-gradient(135deg, #fdf6f0, #fce8e4);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .tips-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #5d4e46;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #6d5d55;
+            font-size: 0.9rem;
+        }
+
+        .tip-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #5d4e46, #8e6b5a);
+            padding: 30px 25px;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .cta-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:active {
+            transform: scale(0.98);
+        }
+
+        .whatsapp-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #b8998c;
+            font-size: 0.8rem;
+        }
+
+        .loading-screen {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .loading-screen.active {
+            display: block;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #f3e5f5;
+            border-top: 4px solid #c9a690;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 25px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #8b7b74;
+            font-size: 1rem;
+        }
+
+        .loading-subtext {
+            color: #c9a690;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .name-input-container {
+            margin: 25px 0;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e8ddd7;
+            border-radius: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: #5d4e46;
+            text-align: center;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            background: white;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: #c9a690;
+            box-shadow: 0 5px 20px rgba(201, 166, 144, 0.2);
+        }
+
+        .name-input::placeholder {
+            color: #c9b8b0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">Karen Arnone</div>
+            <div class="tagline">Personal Organizer</div>
+        </header>
+
+        <!-- Welcome Screen -->
+        <div class="screen active" id="welcome">
+            <div class="welcome-card">
+                <div class="envelope">✉️</div>
+                <h1 class="welcome-title">Você acaba de receber um convite especial...</h1>
+                <p class="welcome-text">
+                    Imagine que você ganhou uma viagem dos sonhos! ✨<br><br>
+                    Mas calma... antes de arrumar a mala, vamos descobrir 
+                    <em>qual é o seu estilo de viajante</em> e como posso te ajudar 
+                    a fazer as malas perfeitas!<br><br>
+                    São apenas 6 perguntas rápidas e divertidas. Preparada? 💫
+                </p>
+                <div class="name-input-container">
+                    <input type="text" class="name-input" id="userName" placeholder="Primeiro, qual é o seu nome?">
+                </div>
+                <button type="button" class="btn-primary" id="startBtn">Abrir o convite ✨</button>
+            </div>
+        </div>
+
+        <!-- Question Screens -->
+        <div class="screen" id="questions">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Pergunta 1 de 6</div>
+            </div>
+            <div class="question-card" id="questionCard"></div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div class="screen loading-screen" id="loading">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Analisando seu perfil de viajante...</div>
+            <div class="loading-subtext">Preparando dicas especiais para você!</div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="screen" id="result">
+            <div class="result-card" id="resultCard"></div>
+        </div>
+
+        <footer class="footer">
+            © 2025 Karen Arnone • Personal Organizer
+        </footer>
+    </div>
+
+    <script>
+        var questions = [
+            {
+                story: "O convite chegou! Destino: uma cidade encantadora que você sempre sonhou conhecer. Você tem 7 dias e a passagem já está comprada! ✈️",
+                question: "Quando você pensa em fazer a mala, o que sente?",
+                options: [
+                    { emoji: "😰", text: "Socorro! Não sei nem por onde começar", type: "overwhelmed" },
+                    { emoji: "🤔", text: "Sempre levo coisa demais ou de menos", type: "unbalanced" },
+                    { emoji: "😊", text: "Até gosto, mas gasto horas nisso", type: "perfectionist" },
+                    { emoji: "🙄", text: "Deixo pra última hora e dá aquele estresse", type: "procrastinator" }
+                ]
+            },
+            {
+                story: "Você está imaginando os looks da viagem... aquele jantar especial, o passeio de dia, o look confortável pro avião... 👗",
+                question: "Como você monta seus looks geralmente?",
+                options: [
+                    { emoji: "🎲", text: "Na sorte! Pego o que vejo primeiro", type: "spontaneous" },
+                    { emoji: "📱", text: "Pesquiso referências, mas na prática complica", type: "inspired" },
+                    { emoji: "🔄", text: "Sempre uso as mesmas combinações seguras", type: "safe" },
+                    { emoji: "🛍️", text: "Tenho muita roupa mas 'não tenho nada pra vestir'", type: "abundance" }
+                ]
+            },
+            {
+                story: "No aeroporto, você vê mulheres super estilosas com malas pequenas e organizadas. Enquanto isso, você está com aquela mala gigante... 🧳",
+                question: "Qual é sua maior dificuldade com malas?",
+                options: [
+                    { emoji: "⚖️", text: "Nunca sei a quantidade certa de cada coisa", type: "quantity" },
+                    { emoji: "🎨", text: "Não sei combinar peças para render mais looks", type: "combination" },
+                    { emoji: "📦", text: "Dobrar e organizar não é meu forte", type: "organization" },
+                    { emoji: "❓", text: "Não sei o que é realmente essencial levar", type: "essentials" }
+                ]
+            },
+            {
+                story: "A viagem está chegando! Faltam 3 dias. Suas amigas já postaram stories arrumando tudo lindamente organizado... 📸",
+                question: "O que você mais queria ter agora?",
+                options: [
+                    { emoji: "📋", text: "Uma lista mágica do que levar e como combinar", type: "list" },
+                    { emoji: "🧚", text: "Alguém que fizesse isso POR mim", type: "delegation" },
+                    { emoji: "👩‍🏫", text: "Aprender a fazer isso direito de uma vez", type: "learning" },
+                    { emoji: "✨", text: "Tudo isso junto, por favor!", type: "complete" }
+                ]
+            },
+            {
+                story: "Imagine voltar de viagem com fotos lindas, tendo usado TUDO que levou, sem peso extra, sem stress... 🌟",
+                question: "O que mais te atrairia num serviço de organização de malas?",
+                options: [
+                    { emoji: "👗", text: "Montagem de looks completos para cada ocasião", type: "looks" },
+                    { emoji: "📐", text: "Mala perfeitamente organizada e otimizada", type: "optimization" },
+                    { emoji: "🎯", text: "Consultoria do que comprar/desapegar", type: "curation" },
+                    { emoji: "💫", text: "Tudo! Quero chegar e só curtir", type: "fullservice" }
+                ]
+            },
+            {
+                story: "Última pergunta! Estamos quase descobrindo seu perfil... 🔮",
+                question: "Qual frase mais combina com você?",
+                options: [
+                    { emoji: "👩‍👧", text: "Sou mãe e preciso de praticidade máxima", type: "mom" },
+                    { emoji: "💼", text: "Viajo muito a trabalho e preciso de versatilidade", type: "business" },
+                    { emoji: "🌴", text: "Amo viajar a lazer e quero arrasar nos looks", type: "leisure" },
+                    { emoji: "🦋", text: "Estou em fase de mudança e quero me reinventar", type: "transformation" }
+                ]
+            }
+        ];
+
+        var results = {
+            overwhelmed: {
+                emoji: "🦋",
+                type: "A Transformadora",
+                subtitle: "Pronta para uma revolução no guarda-roupa!",
+                description: "Você tem potencial incrível, só precisa de direção! Com pequenas mudanças estratégicas, sua relação com roupas e malas vai mudar completamente. Você é daquelas que quando descobre o caminho, não para mais!",
+                tips: [
+                    "Comece com uma cápsula de viagem de 15 peças versáteis",
+                    "Invista em organizadores de mala que facilitam visualizar tudo",
+                    "Crie um 'uniforme base' que funciona para 80% das ocasiões"
+                ]
+            },
+            perfectionist: {
+                emoji: "👑",
+                type: "A Perfeccionista",
+                subtitle: "Detalhista que só precisa de método!",
+                description: "Você se importa com cada detalhe e quer que tudo fique impecável. O problema? Gasta energia demais no processo! Com um método certo, você vai manter seu padrão alto gastando metade do tempo.",
+                tips: [
+                    "Sistema de looks pré-montados economiza horas de decisão",
+                    "Fotos dos looks no celular = referência rápida na viagem",
+                    "Checklist personalizado elimina a dúvida de 'será que esqueci algo?'"
+                ]
+            },
+            abundance: {
+                emoji: "💎",
+                type: "A Abundante",
+                subtitle: "Muito potencial, falta só curadoria!",
+                description: "Seu guarda-roupa é cheio de possibilidades, mas você não consegue enxergar todas elas! É como ter um baú de tesouros sem saber o que tem dentro. Uma curadoria vai revelar looks que você nem imaginava ter!",
+                tips: [
+                    "Desapegar estrategicamente libera espaço físico e mental",
+                    "Descobrir novas combinações com o que já tem = economia",
+                    "Organização por categoria facilita montar looks rápido"
+                ]
+            },
+            procrastinator: {
+                emoji: "⚡",
+                type: "A Última Hora",
+                subtitle: "Energia de sobra, só falta planejamento!",
+                description: "Você funciona sob pressão, mas isso gera um stress desnecessário! Imagina ter um sistema tão simples que arrumar a mala leva 30 minutos, sem drama, sem esquecer nada, sem aperreio?",
+                tips: [
+                    "Kit viagem permanente = metade da mala sempre pronta",
+                    "Lista padrão que só precisa adaptar para cada destino",
+                    "Looks modulares que se montam em 2 minutos"
+                ]
+            },
+            unbalanced: {
+                emoji: "⚖️",
+                type: "A Equilibrista",
+                subtitle: "Buscando o ponto perfeito!",
+                description: "Você oscila entre o 'levei demais' e o 'faltou coisa'! O segredo está em encontrar seu equilíbrio pessoal. Com as técnicas certas, você vai acertar a quantidade ideal para cada tipo de viagem.",
+                tips: [
+                    "Regra de ouro: 1 look completo por dia + 2 extras",
+                    "Peças que combinam entre si multiplicam possibilidades",
+                    "Lista base ajustável por clima e duração da viagem"
+                ]
+            },
+            default: {
+                emoji: "✨",
+                type: "A Viajante Pronta",
+                subtitle: "Seu momento de transformação chegou!",
+                description: "Você sabe que pode viajar mais leve, mais estilosa e mais organizada. Só precisa de alguém que entenda seu estilo e crie um sistema personalizado para você. Chegou a hora de viajar sem stress!",
+                tips: [
+                    "Consultoria personalizada identifica seu estilo único",
+                    "Mala-cápsula adaptada para suas necessidades reais",
+                    "Método que você vai usar para sempre, em qualquer viagem"
+                ]
+            }
+        };
+
+        var currentQuestion = 0;
+        var answers = [];
+        var userName = "";
+
+        function init() {
+            var startBtn = document.getElementById('startBtn');
+            if (startBtn) {
+                startBtn.onclick = function(e) {
+                    e.preventDefault();
+                    startQuiz();
+                };
+            }
+        }
+
+        function startQuiz() {
+            var nameInput = document.getElementById('userName');
+            userName = nameInput ? (nameInput.value.trim() || "Linda") : "Linda";
+            
+            document.getElementById('welcome').classList.remove('active');
+            document.getElementById('questions').classList.add('active');
+            showQuestion(0);
+        }
+
+        function showQuestion(index) {
+            var q = questions[index];
+            var progress = ((index + 1) / questions.length) * 100;
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = 'Pergunta ' + (index + 1) + ' de ' + questions.length;
+            
+            var optionsHTML = '';
+            for (var i = 0; i < q.options.length; i++) {
+                var opt = q.options[i];
+                optionsHTML += '<div class="option" data-index="' + i + '">' +
+                    '<span class="option-emoji">' + opt.emoji + '</span>' +
+                    '<span class="option-text">' + opt.text + '</span>' +
+                '</div>';
+            }
+            
+            var backButton = index > 0 ? '<button type="button" class="btn-secondary" id="prevBtn">← Voltar</button>' : '<div></div>';
+            
+            document.getElementById('questionCard').innerHTML = 
+                '<div class="story-text">' +
+                    '<p>' + q.story + '</p>' +
+                '</div>' +
+                '<h2 class="question-title">' + q.question + '</h2>' +
+                '<div class="options" id="options">' +
+                    optionsHTML +
+                '</div>' +
+                '<div class="nav-buttons">' +
+                    backButton +
+                    '<button type="button" class="btn-next" id="btnNext">Próxima →</button>' +
+                '</div>';
+            
+            // Add click handlers
+            var options = document.querySelectorAll('.option');
+            for (var j = 0; j < options.length; j++) {
+                (function(opt, idx) {
+                    opt.onclick = function(e) {
+                        e.preventDefault();
+                        selectOption(idx);
+                    };
+                })(options[j], j);
+            }
+            
+            var nextBtn = document.getElementById('btnNext');
+            if (nextBtn) {
+                nextBtn.onclick = function(e) {
+                    e.preventDefault();
+                    nextQuestion();
+                };
+            }
+            
+            var prevBtn = document.getElementById('prevBtn');
+            if (prevBtn) {
+                prevBtn.onclick = function(e) {
+                    e.preventDefault();
+                    prevQuestion();
+                };
+            }
+            
+            // Restore selection if going back
+            if (answers[currentQuestion] !== undefined) {
+                var savedAnswer = answers[currentQuestion];
+                for (var k = 0; k < q.options.length; k++) {
+                    if (q.options[k].type === savedAnswer) {
+                        options[k].classList.add('selected');
+                        document.getElementById('btnNext').classList.add('enabled');
+                        break;
+                    }
+                }
+            }
+        }
+
+        function selectOption(optionIndex) {
+            var options = document.querySelectorAll('.option');
+            for (var i = 0; i < options.length; i++) {
+                options[i].classList.remove('selected');
+            }
+            options[optionIndex].classList.add('selected');
+            
+            answers[currentQuestion] = questions[currentQuestion].options[optionIndex].type;
+            document.getElementById('btnNext').classList.add('enabled');
+        }
+
+        function nextQuestion() {
+            if (!answers[currentQuestion]) return;
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            } else {
+                showLoading();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        function showLoading() {
+            document.getElementById('questions').classList.remove('active');
+            document.getElementById('loading').classList.add('active');
+            
+            setTimeout(function() {
+                document.getElementById('loading').classList.remove('active');
+                showResult();
+            }, 2500);
+        }
+
+        function showResult() {
+            document.getElementById('result').classList.add('active');
+            
+            var mainAnswer = answers[0];
+            var result = results[mainAnswer] || results['default'];
+            
+            var whatsappMessage = encodeURIComponent(
+                'Oi Karen! 🌟 Fiz o quiz e descobri que sou "' + result.type + '"!\n\n' +
+                'Adorei as dicas e quero saber mais sobre como você pode me ajudar a viajar mais leve e estilosa!\n\n' +
+                'Me conta mais sobre o seu trabalho? ✨'
+            );
+            
+            var tipsHTML = '';
+            for (var i = 0; i < result.tips.length; i++) {
+                tipsHTML += '<div class="tip-item"><span>✓</span><span>' + result.tips[i] + '</span></div>';
+            }
+            
+            document.getElementById('resultCard').innerHTML = 
+                '<div class="result-badge">' + result.emoji + '</div>' +
+                '<h2 class="result-type">' + result.type + '</h2>' +
+                '<p class="result-subtitle">' + result.subtitle + '</p>' +
+                '<p class="result-description">' + userName + ', ' + result.description + '</p>' +
+                '<div class="result-tips">' +
+                    '<h3 class="tips-title">💡 Dicas para você:</h3>' +
+                    tipsHTML +
+                '</div>' +
+                '<div class="cta-section">' +
+                    '<h3 class="cta-title">Quer dar o próximo passo?</h3>' +
+                    '<p class="cta-text">Vamos conversar! Te explico como funciona meu trabalho e como posso transformar sua forma de viajar e se vestir. 💫</p>' +
+                    '<a href="https://wa.me/5511982112724?text=' + whatsappMessage + '" class="btn-whatsapp">' +
+                        '<svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">' +
+                            '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>' +
+                        '</svg>' +
+                        'Conversar com a Karen' +
+                    '</a>' +
+                '</div>';
+        }
+
+        // Initialize on load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
